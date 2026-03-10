@@ -7,9 +7,11 @@ import { ComponentsModule } from './components/components.module';
 import { ConsumablesModule } from './consumables/consumables.module';
 import { EquipmentModule } from './equipment/equipment.module';
 import { ProjectsModule } from './projects/projects.module';
+import { DashboardModule } from './dashboard/dashboard.module';
+import { SearchModule } from './search/search.module';
 
 @Module({
-  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule, ProjectsModule],
+  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule, ProjectsModule, DashboardModule, SearchModule],
   controllers: [AppController],
 })
 export class AppModule {}
