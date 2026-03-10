@@ -5,9 +5,10 @@ import { CategoriesModule } from './categories/categories.module';
 import { LocationsModule } from './locations/locations.module';
 import { ComponentsModule } from './components/components.module';
 import { ConsumablesModule } from './consumables/consumables.module';
+import { EquipmentModule } from './equipment/equipment.module';
 
 @Module({
-  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule],
+  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule],
   controllers: [AppController],
 })
 export class AppModule {}
