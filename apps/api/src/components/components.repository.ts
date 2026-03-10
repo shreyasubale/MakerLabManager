@@ -1,5 +1,5 @@
 import { Inject, Injectable } from '@nestjs/common';
-import { eq, like, lte, isNotNull, sql, or } from 'drizzle-orm';
+import { eq, like, sql, or } from 'drizzle-orm';
 import { DATABASE_TOKEN, DatabaseType } from '../database/database.provider';
 import { components } from '../database/schema';
 import type { CreateComponentDto, UpdateComponentDto } from '@makerlabmanager/shared';
