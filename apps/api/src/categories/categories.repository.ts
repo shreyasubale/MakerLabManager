@@ -17,7 +17,7 @@ export class CategoriesRepository {
     return result[0] ?? null;
   }
 
-  async findByType(type: string) {
+  async findByType(type: 'component' | 'consumable' | 'equipment' | 'tool') {
     return this.db.select().from(categories).where(eq(categories.type, type));
   }
 

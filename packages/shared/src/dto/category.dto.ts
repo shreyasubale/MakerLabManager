@@ -1,9 +1,9 @@
-import { CategoryType } from '../enums';
+export type CategoryTypeValue = 'component' | 'consumable' | 'equipment' | 'tool';
 
 export interface CreateCategoryDto {
   name: string;
   parentId?: string | null;
-  type: CategoryType;
+  type: CategoryTypeValue;
 }
 
 export interface UpdateCategoryDto {
@@ -15,7 +15,7 @@ export interface CategoryResponseDto {
   id: string;
   name: string;
   parentId: string | null;
-  type: CategoryType;
+  type: CategoryTypeValue;
   children?: CategoryResponseDto[];
   createdAt: string;
   updatedAt: string;
