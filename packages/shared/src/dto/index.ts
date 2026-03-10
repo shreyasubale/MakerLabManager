@@ -1,2 +1,1 @@
-// DTOs will be added as modules are implemented
-export {};
+export * from './category.dto';
