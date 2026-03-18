@@ -1,9 +1,25 @@
 import { Routes, Route } from 'react-router';
+import { AppLayout } from './components/layout/AppLayout';
 
 export default function App() {
   return (
-    <Routes>
-      <Route path="/" element={<div className="p-8 text-white bg-slate-900 min-h-screen">MakerLabManager</div>} />
-    </Routes>
+    <AppLayout>
+      <Routes>
+        <Route path="/" element={<div className="text-xl">Dashboard</div>} />
+        <Route path="/components" element={<div>Components</div>} />
+        <Route path="/components/:id" element={<div>Component Detail</div>} />
+        <Route path="/consumables" element={<div>Consumables</div>} />
+        <Route path="/consumables/:id" element={<div>Consumable Detail</div>} />
+        <Route path="/equipment" element={<div>Equipment</div>} />
+        <Route path="/equipment/:id" element={<div>Equipment Detail</div>} />
+        <Route path="/projects" element={<div>Projects</div>} />
+        <Route path="/projects/:id" element={<div>Project Detail</div>} />
+        <Route path="/locations" element={<div>Locations</div>} />
+        <Route path="/locations/:id" element={<div>Location Detail</div>} />
+        <Route path="/scan" element={<div>QR Scanner</div>} />
+        <Route path="/import" element={<div>Import</div>} />
+        <Route path="/suppliers" element={<div>Supplier Search</div>} />
+      </Routes>
+    </AppLayout>
   );
 }
