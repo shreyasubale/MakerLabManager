@@ -12,6 +12,7 @@ import ProjectDetailPage from './pages/ProjectDetailPage';
 import LocationsPage from './pages/LocationsPage';
 import LocationDetailPage from './pages/LocationDetailPage';
 import ScannerPage from './pages/ScannerPage';
+import ImportPage from './pages/ImportPage';
 
 export default function App() {
   return (
@@ -29,7 +30,7 @@ export default function App() {
         <Route path="/locations" element={<LocationsPage />} />
         <Route path="/locations/:id" element={<LocationDetailPage />} />
         <Route path="/scan" element={<ScannerPage />} />
-        <Route path="/import" element={<div>Import</div>} />
+        <Route path="/import" element={<ImportPage />} />
         <Route path="/suppliers" element={<div>Supplier Search</div>} />
       </Routes>
     </AppLayout>
