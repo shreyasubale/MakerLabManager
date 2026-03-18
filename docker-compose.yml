@@ -1,0 +1,11 @@
+services:
+  makerlabmanager:
+    build: .
+    ports:
+      - "3000:3000"
+    volumes:
+      - mlm-data:/data
+    restart: unless-stopped
+
+volumes:
+  mlm-data:
