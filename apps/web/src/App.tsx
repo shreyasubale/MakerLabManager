@@ -7,6 +7,8 @@ import ConsumablesPage from './pages/ConsumablesPage';
 import ConsumableDetailPage from './pages/ConsumableDetailPage';
 import EquipmentPage from './pages/EquipmentPage';
 import EquipmentDetailPage from './pages/EquipmentDetailPage';
+import LocationsPage from './pages/LocationsPage';
+import LocationDetailPage from './pages/LocationDetailPage';
 
 export default function App() {
   return (
@@ -21,8 +23,8 @@ export default function App() {
         <Route path="/equipment/:id" element={<EquipmentDetailPage />} />
         <Route path="/projects" element={<div>Projects</div>} />
         <Route path="/projects/:id" element={<div>Project Detail</div>} />
-        <Route path="/locations" element={<div>Locations</div>} />
-        <Route path="/locations/:id" element={<div>Location Detail</div>} />
+        <Route path="/locations" element={<LocationsPage />} />
+        <Route path="/locations/:id" element={<LocationDetailPage />} />
         <Route path="/scan" element={<div>QR Scanner</div>} />
         <Route path="/import" element={<div>Import</div>} />
         <Route path="/suppliers" element={<div>Supplier Search</div>} />
