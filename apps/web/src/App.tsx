@@ -1,11 +1,12 @@
 import { Routes, Route } from 'react-router';
 import { AppLayout } from './components/layout/AppLayout';
+import DashboardPage from './pages/DashboardPage';
 
 export default function App() {
   return (
     <AppLayout>
       <Routes>
-        <Route path="/" element={<div className="text-xl">Dashboard</div>} />
+        <Route path="/" element={<DashboardPage />} />
         <Route path="/components" element={<div>Components</div>} />
         <Route path="/components/:id" element={<div>Component Detail</div>} />
         <Route path="/consumables" element={<div>Consumables</div>} />
