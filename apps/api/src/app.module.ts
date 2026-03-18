@@ -10,9 +10,10 @@ import { ProjectsModule } from './projects/projects.module';
 import { DashboardModule } from './dashboard/dashboard.module';
 import { SearchModule } from './search/search.module';
 import { ImportExportModule } from './import-export/import-export.module';
+import { SuppliersModule } from './suppliers/suppliers.module';
 
 @Module({
-  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule, ProjectsModule, DashboardModule, SearchModule, ImportExportModule],
+  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule, ProjectsModule, DashboardModule, SearchModule, ImportExportModule, SuppliersModule],
   controllers: [AppController],
 })
 export class AppModule {}
