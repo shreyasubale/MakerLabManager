@@ -1,4 +1,6 @@
 import { Module } from '@nestjs/common';
+import { ServeStaticModule } from '@nestjs/serve-static';
+import { join } from 'path';
 import { AppController } from './app.controller';
 import { DatabaseModule } from './database/database.module';
 import { CategoriesModule } from './categories/categories.module';
@@ -13,7 +15,12 @@ import { ImportExportModule } from './import-export/import-export.module';
 import { SuppliersModule } from './suppliers/suppliers.module';
 
 @Module({
-  imports: [DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule, ProjectsModule, DashboardModule, SearchModule, ImportExportModule, SuppliersModule],
+  imports: [
+    ServeStaticModule.forRoot({
+      rootPath: join(__dirname, '..', '..', '..', 'web', 'dist'),
+      exclude: ['/api/(.*)'],
+    }),
+    DatabaseModule, CategoriesModule, LocationsModule, ComponentsModule, ConsumablesModule, EquipmentModule, ProjectsModule, DashboardModule, SearchModule, ImportExportModule, SuppliersModule],
   controllers: [AppController],
 })
 export class AppModule {}
