@@ -11,6 +11,7 @@ export interface SupplierProduct {
 
 export interface SupplierAdapter {
   readonly name: string;
+  getSearchUrl(query: string): string;
   search(query: string): Promise<SupplierProduct[]>;
   getProduct(url: string): Promise<SupplierProduct | null>;
 }

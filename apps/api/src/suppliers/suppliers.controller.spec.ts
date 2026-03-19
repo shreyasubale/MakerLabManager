@@ -17,8 +17,11 @@ describe('SuppliersController', () => {
     partNumber: 'ARD-UNO-R3',
   };
 
+  const mockSearchUrls = [{ supplier: 'robu', url: 'https://robu.in/?s=arduino&post_type=product' }];
+
   const mockService = {
-    listSuppliers: vi.fn().mockReturnValue(['robu']),
+    listSuppliers: vi.fn().mockReturnValue([{ name: 'robu' }]),
+    getSearchUrls: vi.fn().mockReturnValue(mockSearchUrls),
     search: vi.fn().mockResolvedValue([mockProduct]),
     getProduct: vi.fn().mockResolvedValue(mockProduct),
   };
@@ -35,19 +38,19 @@ describe('SuppliersController', () => {
 
   it('should list available suppliers', () => {
     const result = controller.listSuppliers();
-    expect(result).toEqual({ suppliers: ['robu'] });
+    expect(result).toEqual({ suppliers: [{ name: 'robu' }] });
     expect(service.listSuppliers).toHaveBeenCalled();
   });
 
   it('should search products with query and supplier', async () => {
     const result = await controller.search('arduino', 'robu');
-    expect(result).toEqual([mockProduct]);
+    expect(result.searchUrls).toEqual(mockSearchUrls);
     expect(service.search).toHaveBeenCalledWith('arduino', 'robu');
   });
 
   it('should search products without specifying supplier', async () => {
-    const result = await controller.search('sensor');
-    expect(result).toEqual([mockProduct]);
+    const result = await controller.search('sensor', undefined);
+    expect(result.searchUrls).toEqual(mockSearchUrls);
     expect(service.search).toHaveBeenCalledWith('sensor', undefined);
   });
 

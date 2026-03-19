@@ -15,7 +15,11 @@ export class SuppliersController {
     @Query('q') q: string,
     @Query('supplier') supplier?: string,
   ) {
-    return this.service.search(q ?? '', supplier);
+    const query = q ?? '';
+    return {
+      searchUrls: this.service.getSearchUrls(query),
+      results: this.service.search(query, supplier),
+    };
   }
 
   @Get('product')
