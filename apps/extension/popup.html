@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <style>
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      width: 380px;
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+      background: #0f172a;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+
+    .header {
+      background: #1e293b;
+      padding: 12px 16px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      border-bottom: 1px solid #334155;
+    }
+    .header h1 {
+      font-size: 14px;
+      font-weight: 600;
+      color: #f1f5f9;
+    }
+    .header .logo {
+      font-size: 18px;
+    }
+
+    .content { padding: 16px; }
+
+    /* Settings bar */
+    .settings {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 12px;
+      padding: 8px 12px;
+      background: #1e293b;
+      border-radius: 8px;
+      font-size: 12px;
+    }
+    .settings label { color: #94a3b8; white-space: nowrap; }
+    .settings input {
+      flex: 1;
+      background: #0f172a;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 4px 8px;
+      color: #e2e8f0;
+      font-size: 12px;
+    }
+    .settings input:focus { outline: none; border-color: #6366f1; }
+
+    /* Product preview */
+    .product-preview {
+      background: #1e293b;
+      border-radius: 10px;
+      padding: 14px;
+      margin-bottom: 12px;
+    }
+    .product-preview img {
+      width: 100%;
+      max-height: 120px;
+      object-fit: contain;
+      background: #0f172a;
+      border-radius: 6px;
+      margin-bottom: 10px;
+    }
+    .product-name {
+      font-weight: 600;
+      font-size: 14px;
+      color: #f1f5f9;
+      margin-bottom: 4px;
+    }
+    .product-price {
+      color: #34d399;
+      font-weight: 700;
+      font-size: 16px;
+      margin-bottom: 6px;
+    }
+    .product-meta {
+      font-size: 11px;
+      color: #64748b;
+    }
+
+    /* Form */
+    .form-group { margin-bottom: 10px; }
+    .form-group label {
+      display: block;
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 3px;
+      font-weight: 500;
+    }
+    .form-group input, .form-group select {
+      width: 100%;
+      background: #1e293b;
+      border: 1px solid #334155;
+      border-radius: 6px;
+      padding: 7px 10px;
+      color: #e2e8f0;
+      font-size: 13px;
+    }
+    .form-group input:focus, .form-group select:focus {
+      outline: none;
+      border-color: #6366f1;
+    }
+
+    .form-row {
+      display: flex;
+      gap: 8px;
+    }
+    .form-row .form-group { flex: 1; }
+
+    /* Buttons */
+    .btn {
+      display: block;
+      width: 100%;
+      padding: 10px;
+      border: none;
+      border-radius: 8px;
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+    .btn-primary {
+      background: #6366f1;
+      color: white;
+    }
+    .btn-primary:hover { background: #5558e6; }
+    .btn-primary:disabled {
+      opacity: 0.5;
+      cursor: not-allowed;
+    }
+    .btn-secondary {
+      background: #334155;
+      color: #94a3b8;
+      margin-top: 6px;
+    }
+    .btn-secondary:hover { background: #3f4f63; }
+
+    /* States */
+    .state-msg {
+      text-align: center;
+      padding: 30px 16px;
+      color: #64748b;
+    }
+    .state-msg .icon { font-size: 32px; margin-bottom: 8px; }
+    .state-msg p { font-size: 12px; line-height: 1.5; }
+
+    .success-msg {
+      text-align: center;
+      padding: 20px;
+      color: #34d399;
+    }
+    .success-msg .icon { font-size: 36px; margin-bottom: 6px; }
+
+    .error-msg {
+      background: #450a0a;
+      border: 1px solid #7f1d1d;
+      color: #fca5a5;
+      padding: 8px 12px;
+      border-radius: 6px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="header">
+    <span class="logo">⚡</span>
+    <h1>MakerLabManager</h1>
+  </div>
+
+  <div class="content" id="app">
+    <div class="state-msg" id="loading-state">
+      <div class="icon">⏳</div>
+      <p>Extracting product data...</p>
+    </div>
+  </div>
+
+  <script src="src/popup.js"></script>
+</body>
+</html>

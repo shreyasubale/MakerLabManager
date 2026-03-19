@@ -1,0 +1,34 @@
+{
+  "manifest_version": 3,
+  "name": "MakerLabManager - Add to Inventory",
+  "version": "1.0.0",
+  "description": "Add electronic components from supplier websites directly to your MakerLabManager inventory.",
+  "permissions": ["activeTab", "storage", "scripting"],
+  "action": {
+    "default_popup": "popup.html",
+    "default_icon": {
+      "16": "icons/icon16.png",
+      "48": "icons/icon48.png",
+      "128": "icons/icon128.png"
+    }
+  },
+  "content_scripts": [
+    {
+      "matches": [
+        "*://robu.in/product/*",
+        "*://www.robu.in/product/*",
+        "*://www.electronicscomp.com/*-p-*",
+        "*://www.electronicscomp.com/*/product/*",
+        "*://www.amazon.in/dp/*",
+        "*://www.amazon.in/*/dp/*"
+      ],
+      "js": ["src/content.js"],
+      "run_at": "document_idle"
+    }
+  ],
+  "icons": {
+    "16": "icons/icon16.png",
+    "48": "icons/icon48.png",
+    "128": "icons/icon128.png"
+  }
+}
