@@ -1,7 +1,6 @@
 import { Test } from '@nestjs/testing';
 import { ImportExportController } from './import-export.controller';
 import { ImportExportService } from './import-export.service';
-import type { Response } from 'express';
 
 describe('ImportExportController', () => {
   let controller: ImportExportController;
@@ -69,17 +68,11 @@ describe('ImportExportController', () => {
     expect(service.importCsv).toHaveBeenCalledWith('name\nResistor 10k', 'component');
   });
 
-  it('should return CSV template with text/csv content type', () => {
-    const mockRes = {
-      setHeader: vi.fn(),
-      send: vi.fn(),
-    } as unknown as Response;
-
-    controller.getTemplate('consumable', mockRes);
+  it('should return CSV template string', () => {
+    const result = controller.getTemplate('consumable');
 
     expect(service.getTemplate).toHaveBeenCalledWith('consumable');
-    expect(mockRes.setHeader).toHaveBeenCalledWith('Content-Type', 'text/csv');
-    expect(mockRes.send).toHaveBeenCalledWith('name,unit\n');
+    expect(result).toBe('name,unit\n');
   });
 
   it('should export all data', async () => {

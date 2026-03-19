@@ -3,13 +3,13 @@ import { parse } from 'csv-parse/sync';
 
 type ItemType = 'component' | 'consumable' | 'equipment' | 'location';
 
-interface ValidationError {
+export interface ValidationError {
   row: number;
   field: string;
   message: string;
 }
 
-interface ParseResult {
+export interface ParseResult {
   valid: Record<string, string>[];
   errors: ValidationError[];
 }

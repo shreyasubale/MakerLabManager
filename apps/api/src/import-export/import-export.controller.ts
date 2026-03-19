@@ -1,13 +1,13 @@
-import { Controller, Get, Post, Body, Param, Res } from '@nestjs/common';
-import type { Response } from 'express';
+import { Controller, Get, Post, Body, Param, Header } from '@nestjs/common';
 import { ImportExportService } from './import-export.service';
+import type { ParseResult } from './csv-parser.service';
 
 @Controller('api/v1')
 export class ImportExportController {
   constructor(private readonly service: ImportExportService) {}
 
   @Post('import/csv')
-  async csvImport(@Body() body: { csv: string; type: string; preview?: boolean }) {
+  async csvImport(@Body() body: { csv: string; type: string; preview?: boolean }): Promise<ParseResult | { imported: number; errors: Array<{ row: number; field: string; message: string }> }> {
     const type = body.type as 'component' | 'consumable' | 'equipment' | 'location';
 
     if (body.preview) {
@@ -18,10 +18,9 @@ export class ImportExportController {
   }
 
   @Get('import/templates/:type')
-  getTemplate(@Param('type') type: string, @Res() res: Response) {
-    const csv = this.service.getTemplate(type as 'component' | 'consumable' | 'equipment' | 'location');
-    res.setHeader('Content-Type', 'text/csv');
-    res.send(csv);
+  @Header('Content-Type', 'text/csv')
+  getTemplate(@Param('type') type: string): string {
+    return this.service.getTemplate(type as 'component' | 'consumable' | 'equipment' | 'location');
   }
 
   @Get('export')

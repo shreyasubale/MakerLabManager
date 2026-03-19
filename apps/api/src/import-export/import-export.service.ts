@@ -1,6 +1,6 @@
 import { Inject, Injectable } from '@nestjs/common';
 import { DATABASE_TOKEN, DatabaseType } from '../database/database.provider';
-import { CsvParserService } from './csv-parser.service';
+import { CsvParserService, type ParseResult } from './csv-parser.service';
 import {
   locations,
   categories,
@@ -29,7 +29,7 @@ export class ImportExportService {
     private readonly csvParser: CsvParserService,
   ) {}
 
-  parseAndValidateCsv(csvString: string, type: ItemType) {
+  parseAndValidateCsv(csvString: string, type: ItemType): ParseResult {
     return this.csvParser.parse(csvString, type);
   }
 

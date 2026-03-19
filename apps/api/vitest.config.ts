@@ -7,5 +7,5 @@ export default defineConfig({
     root: './',
     include: ['**/*.spec.ts'],
   },
-  plugins: [swc.vite({ module: { type: 'es6' } })],
+  plugins: [swc.vite({ module: { type: 'es6' } }) as any],
 });
